@@ -1,5 +1,6 @@
 package com.example.week9;
 
+import android.content.Context;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -9,6 +10,7 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 
 /**
@@ -56,8 +58,9 @@ public class EditNoteFragment extends Fragment {
         super.onCreate(savedInstanceState);
         if (getArguments() != null) {
             content = getArguments().getString(ARG_NOTE);
-
         }
+
+
     }
 
     @Override
@@ -74,6 +77,11 @@ public class EditNoteFragment extends Fragment {
         if(content != null){
             txtContent.setText(content);
         }
+        txtContent.requestFocus();
+        txtContent.post(() -> {
+            InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
+            imm.showSoftInput(txtContent, InputMethodManager.SHOW_IMPLICIT);
+        });
     }
 
     public String getContent(){
